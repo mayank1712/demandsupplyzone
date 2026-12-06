@@ -8,16 +8,18 @@ Demand & Supply Zone Scanner for NSE stocks: a FastAPI backend + plain-JS web da
 - Retail trader in India learning demand/supply zone trading; not a professional developer.
 - Writes short, informal messages, often with typos ("plz", "hogin" = hover). Infer intent; ask only if truly ambiguous.
 - Wants plain-language explanations with concrete numbers from their own screen (e.g. the KOTAKBANK row).
-- Windows 11, VS Code, PowerShell. Starts the app with `start.bat`.
+- Moved to a Mac (2026-11-22; earlier Windows 11). VS Code, zsh. Starts the app by double-clicking `start.command`
+  (`start.bat` / `weekly.bat` kept for Windows). Apple's python3 is 3.9, too old (code uses `X | None`);
+  `.venv` is built from Homebrew `python3.12`.
 - Not financial advice: when explaining trades, describe what the rules say and mention data/strategy limits.
 
 ## Run / test
 
-```powershell
-.\start.bat                                            # creates .venv on first run, starts server, opens browser
-.venv\Scripts\python -m uvicorn app.main:app --reload  # manual start, http://127.0.0.1:8000
-.venv\Scripts\python -m pytest tests                   # 23 tests
-.venv\Scripts\python -m app.backtest KOTAKBANK INFY --min-grade B --aligned --cost 0.2   # CLI backtest
+```bash
+./start.command                                     # creates .venv on first run, starts server, opens browser
+.venv/bin/python -m uvicorn app.main:app --reload   # manual start, http://127.0.0.1:8000
+.venv/bin/python -m pytest tests                    # 24 tests
+.venv/bin/python -m app.backtest KOTAKBANK INFY --min-grade B --aligned --cost 0.2   # CLI backtest
 ```
 
 - No git repo. No `httpx2`, so FastAPI `TestClient` does not work: to test endpoints, start uvicorn on a spare
@@ -38,7 +40,7 @@ Demand & Supply Zone Scanner for NSE stocks: a FastAPI backend + plain-JS web da
 | `app/scanner.py` | `analyze()` = full plan for one stock (HTF weekly → ITF daily → LTF 2h/1h); `chart_payload()`; `AGAINST_HTF` |
 | `app/backtest.py` | Walk-forward backtest (see below) + CLI + `summarize()` |
 | `app/journal.py` | Weekly forward test: saves last completed week's 2h zones (+ setup) with frozen lines into `journal.db` (SQLite), re-checks unfinished zones (touch + closing stop, broken, expired after `JOURNAL_EXPIRY_WEEKS`=8), split/bonus re-scaling via `ref_close`, `report()`, CSV export, CLI `python -m app.journal [--weeks N]`, background job `JOB` |
-| `weekly.bat` | Runs the journal (for Windows Task Scheduler, Saturdays); appends to `journal.log` |
+| `weekly.bat` / `weekly.command` | Runs the journal and appends to `journal.log`. Mac: user double-clicks it on Saturdays (chose no auto-run; launchd jobs get "Operation not permitted" in ~/Documents) |
 | `app/main.py` | API: `/api/settings`, `/api/analyze/{sym}`, `/api/chart/{sym}`, `/api/backtest/{sym}`, `/api/journal` (+ `/run` POST, `/status`, `/export`) |
 | `static/journal.js` | Journal tab: run button + polling, status cards, results by group (closing vs touch stop), zone table with filters; symbol link opens the scanner chart |
 | `static/app.js` | Scanner tab: scan worker pool (3 parallel), results table + pagination, detail cards, Lightweight Charts, tooltips (`TIPS`, `[data-tip]`), generic `renderPager(el, total, pg, rerender)` / `pageStart()` |
@@ -120,7 +122,7 @@ every configuration is worse in H2 (Apr 2025 – Oct 2026).
 
 - **Data provider:** user's Dhan account is on the FREE plan, so the chart APIs return `DH-902 ... requires a PLUS subscription` (HTTP 401). Keep `DATA_PROVIDER=yahoo`. Dhan credentials are in `.env`. Never print the token.
 - **Yahoo limits:** 60m history ≈ 2–3 years; recent listings (LENSKART, TMCV, TMPV, SWIGGY, ATHERENERG) have little weekly history ("No curve").
-- **Stale server:** `--reload` sometimes fails to pick up new routes, and old uvicorn processes can keep holding port 8000 after their terminal is closed (a 404 on a new route means old code). Find it with `Get-NetTCPConnection -LocalPort 8000 -State Listen` and ask the user before killing anything.
+- **Stale server:** `--reload` sometimes fails to pick up new routes, and old uvicorn processes can keep holding port 8000 after their terminal is closed (a 404 on a new route means old code). Find it with `lsof -nP -iTCP:8000 -sTCP:LISTEN` and ask the user before killing anything.
 - **CSS:** `[hidden] { display: none !important; }` is required because `main`, `#controls` and `.pager` set `display`.
 - **Lightweight Charts 4.1.3** (unpkg) has no price-scale `setVisibleRange`. Vertical zoom/pan is custom: `autoscaleInfoProvider` on the candle series with `state.view.{zoom, shift}`; other series use `autoscaleInfoProvider: () => null`. Price-axis drag is disabled on purpose. Double-click resets.
 - Chart times: naive IST timestamps are passed as if UTC (`t.timestamp()` / `Date.parse(iso + "Z")`) so the axis reads IST.
@@ -149,3 +151,6 @@ every configuration is worse in H2 (Apr 2025 – Oct 2026).
   saved 4 weeks (28-Sep … 19-Oct-2026, 709 zones; first 3 weeks marked backfilled). Backfilled results so far negative
   (setups closing stop −0.13R/trade on 93 trades). Snapshot uses only candles before the week's Saturday 00:00
   (tested by `test_snapshot_uses_no_future_data`); checking starts the following Monday.
+- 2026-11-22 (Mac): `weeks_to_save` now fills gaps since the first saved week (before, a run after a missed week
+  skipped the gap forever). Journal now has 8 weeks (28-Sep … 16-Nov-2026, 1,495 zones). Live-only (19-Oct + 16-Nov weeks;
+  363 zones; 16-Nov checking starts 23-Nov, so trades so far are all from 19-Oct) so far: closing stop 102 trades, win 8.8%, −1.22R/trade; wick stop −0.74R. All groups negative.

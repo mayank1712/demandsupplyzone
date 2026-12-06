@@ -1,0 +1,36 @@
+=== 2026-11-22 12:53 ===
+[2026-11-22 12:53] journal run ...
+$SWIGGY.NS: 1h data not available for startTime=1731469500 and endTime=1795332194. The requested range must be within the last 730 days.
+{
+ "weeks_saved": [],
+ "zones_saved": 0,
+ "zones_checked": 301,
+ "errors": {
+  "SWIGGY": "No 60m_long data returned for SWIGGY"
+ }
+}
+All zones                    zones   936 | wick {'trades': 528, 'wins': 65, 'win_rate': 12.3, 'avg_r': -0.417, 'total_r': -220.23, 'running': 4} | close {'trades': 524, 'wins': 106, 'win_rate': 20.2, 'avg_r': -0.509, 'total_r': -266.78, 'running': 8}
+Trade setups                 zones   330 | wick {'trades': 211, 'wins': 27, 'win_rate': 12.8, 'avg_r': -0.382, 'total_r': -80.64, 'running': 2} | close {'trades': 208, 'wins': 40, 'win_rate': 19.2, 'avg_r': -0.549, 'total_r': -114.22, 'running': 5}
+Grade A (1-2-4)              zones   280 | wick {'trades': 162, 'wins': 22, 'win_rate': 13.6, 'avg_r': -0.523, 'total_r': -84.79, 'running': 1} | close {'trades': 162, 'wins': 41, 'win_rate': 25.3, 'avg_r': -0.593, 'total_r': -96.05, 'running': 1}
+BUY + 1-2-4                  zones   117 | wick {'trades': 57, 'wins': 7, 'win_rate': 12.3, 'avg_r': -0.412, 'total_r': -23.48, 'running': 1} | close {'trades': 57, 'wins': 12, 'win_rate': 21.1, 'avg_r': -0.834, 'total_r': -47.52, 'running': 1}
+Live only (not backfilled)   zones   363 | wick {'trades': 103, 'wins': 6, 'win_rate': 5.8, 'avg_r': -0.743, 'total_r': -76.51, 'running': 1} | close {'trades': 102, 'wins': 9, 'win_rate': 8.8, 'avg_r': -1.22, 'total_r': -124.4, 'running': 2}
+=== 2026-11-22 12:53 ===
+[2026-11-22 12:53] journal run ...
+$SWIGGY.NS: 1h data not available for startTime=1731469500 and endTime=1795332238. The requested range must be within the last 730 days.
+{
+ "weeks_saved": [
+  "2026-10-26",
+  "2026-11-02",
+  "2026-11-09"
+ ],
+ "zones_saved": 559,
+ "zones_checked": 860,
+ "errors": {
+  "SWIGGY": "No 60m_long data returned for SWIGGY"
+ }
+}
+All zones                    zones  1495 | wick {'trades': 747, 'wins': 89, 'win_rate': 11.9, 'avg_r': -0.409, 'total_r': -305.26, 'running': 39} | close {'trades': 728, 'wins': 136, 'win_rate': 18.7, 'avg_r': -0.594, 'total_r': -432.54, 'running': 58}
+Trade setups                 zones   464 | wick {'trades': 286, 'wins': 35, 'win_rate': 12.2, 'avg_r': -0.403, 'total_r': -115.27, 'running': 10} | close {'trades': 279, 'wins': 50, 'win_rate': 17.9, 'avg_r': -0.632, 'total_r': -176.46, 'running': 17}
+Grade A (1-2-4)              zones   437 | wick {'trades': 214, 'wins': 28, 'win_rate': 13.1, 'avg_r': -0.527, 'total_r': -112.78, 'running': 2} | close {'trades': 212, 'wins': 49, 'win_rate': 23.1, 'avg_r': -0.826, 'total_r': -175.08, 'running': 4}
+BUY + 1-2-4                  zones   209 | wick {'trades': 80, 'wins': 12, 'win_rate': 15.0, 'avg_r': -0.254, 'total_r': -20.32, 'running': 3} | close {'trades': 78, 'wins': 18, 'win_rate': 23.1, 'avg_r': -0.702, 'total_r': -54.79, 'running': 5}
+Live only (not backfilled)   zones   363 | wick {'trades': 103, 'wins': 6, 'win_rate': 5.8, 'avg_r': -0.743, 'total_r': -76.51, 'running': 1} | close {'trades': 102, 'wins': 9, 'win_rate': 8.8, 'avg_r': -1.22, 'total_r': -124.4, 'running': 2}

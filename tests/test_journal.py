@@ -80,3 +80,14 @@ def test_run_saves_once_and_updates(monkeypatch, tmp_path):
     for z in rep["zones"]:
         if z["fill_time"]:
             assert z["fill_time"] >= "2025-06-09"                   # checking starts the week after saving
+
+
+def test_weeks_to_save_fills_gaps():
+    import sqlite3
+    from datetime import date
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.execute("CREATE TABLE weeks (week TEXT)")
+    conn.executemany("INSERT INTO weeks VALUES (?)", [("2026-10-19",), ("2026-11-16",)])
+    got = journal.weeks_to_save(conn, date(2026, 11, 16))
+    assert got == [date(2026, 10, 26), date(2026, 11, 2), date(2026, 11, 9)]

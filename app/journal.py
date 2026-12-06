@@ -73,13 +73,13 @@ def last_completed_week(today: date | None = None) -> date:
 
 
 def weeks_to_save(conn, upto: date, weeks: int | None = None) -> list[date]:
-    """Weeks not saved yet, up to `upto`. First run (or weeks=N): the last N weeks."""
+    """Weeks not saved yet, up to `upto` (gaps since the first saved week included). weeks=N: the last N weeks."""
     saved = {r["week"] for r in conn.execute("SELECT week FROM weeks")}
     if weeks:
         cands = [upto - timedelta(weeks=k) for k in range(weeks - 1, -1, -1)]
     elif saved:
-        last = date.fromisoformat(max(saved))
-        cands = [last + timedelta(weeks=k) for k in range(1, (upto - last).days // 7 + 1)]
+        first = date.fromisoformat(min(saved))
+        cands = [first + timedelta(weeks=k) for k in range(1, (upto - first).days // 7 + 1)]
     else:
         cands = [upto]
     return [w for w in cands if w.isoformat() not in saved]
